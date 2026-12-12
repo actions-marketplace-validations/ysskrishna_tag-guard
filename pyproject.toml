@@ -1,6 +1,6 @@
 [project]
 name = "tag-guard"
-version = "1.0.0"
+version = "1.0.1"
 description = "Stop a pushed tag from publishing an unreviewed commit: workflow audit and CI guard for PyPI and npm releases."
 readme = "README.md"
 requires-python = ">=3.9"
