@@ -1,4 +1,4 @@
-name: "Release tag guard"
+name: "Release Tag Guard"
 description: "Stop a pushed tag from publishing an unreviewed commit: fail the release unless the tag is on your default branch."
 branding:
   icon: shield

@@ -1,4 +1,4 @@
-# tag-guard
+# Tag Guard
 
 [![Tests](https://github.com/ysskrishna/tag-guard/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/tag-guard/actions/workflows/test.yml)
 [![GitHub release](https://img.shields.io/github/v/release/ysskrishna/tag-guard)](https://github.com/ysskrishna/tag-guard/releases)
