@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/ysskrishna/tag-guard/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/tag-guard/actions/workflows/test.yml)
 [![GitHub release](https://img.shields.io/github/v/release/ysskrishna/tag-guard)](https://github.com/ysskrishna/tag-guard/releases)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Tag%20Guard-blue?logo=github)](https://github.com/marketplace/actions/release-tag-guard)
 [![PyPI](https://img.shields.io/pypi/v/tag-guard)](https://pypi.org/project/tag-guard/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/tag-guard?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BLUE&left_text=downloads)](https://pepy.tech/projects/tag-guard)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ysskrishna/tag-guard/blob/main/LICENSE)
@@ -82,7 +83,7 @@ Output formats: `--format text|json|github` (GitHub annotations). Exit code 1 on
 
 ### Add the guard step
 
-Add it **before** the publish step:
+Also listed on the [GitHub Marketplace](https://github.com/marketplace/actions/release-tag-guard). Add it **before** the publish step:
 
 ```yaml
 jobs:
