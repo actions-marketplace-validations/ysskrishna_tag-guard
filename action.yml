@@ -1,0 +1,47 @@
+name: tag-guard
+description: Defence in depth for releases - refuse to publish unless the tagged commit is on your default branch (and, optionally, the tag is signed by a key you trust). Pair it with required reviewers on the publish environment.
+branding:
+  icon: shield
+  color: red
+inputs:
+  branches:
+    description: Space-separated branches the released commit must be on. Default is the repo's default branch.
+    default: ""
+  require-signed-tag:
+    description: Set to "true" to also require a valid signature on the tag. Fails the step if the run is not on a tag and no 'tag' input is given.
+    default: "false"
+  tag:
+    description: Tag name to check the signature of. Default is the pushed or released tag (github.ref_name).
+    default: ""
+  allowed-signers:
+    description: For SSH-signed tags. Path to, or the content of, a git allowed_signers file. Only these keys are trusted. Prefer a repository variable or secret over a file in the tagged commit.
+    default: ""
+  gpg-public-key:
+    description: For GPG-signed tags. Path to, or the content of, an exported armored public key. Only this key is trusted (a throwaway keyring is used).
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TG_BRANCHES: ${{ inputs.branches }}
+        TG_SIGNED: ${{ inputs.require-signed-tag }}
+        TG_TAG: ${{ inputs.tag }}
+        TAG_GUARD_ALLOWED_SIGNERS: ${{ inputs.allowed-signers }}
+        TAG_GUARD_GPG_PUBLIC_KEY: ${{ inputs.gpg-public-key }}
+        TG_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        args=()
+        for b in $TG_BRANCHES; do args+=(--branch "$b"); done
+        if [ "$TG_SIGNED" = "true" ]; then
+          tag="${TG_TAG:-}"
+          if [ -z "$tag" ] && [ "${GITHUB_REF_TYPE:-}" = "tag" ]; then tag="$GITHUB_REF_NAME"; fi
+          if [ -z "$tag" ]; then
+            echo "::error title=tag-guard::require-signed-tag is true but this run is not on a tag (ref: ${GITHUB_REF:-?}). Run it on a tag or pass the 'tag' input."
+            exit 1
+          fi
+          git fetch --quiet --force origin "refs/tags/$tag:refs/tags/$tag"
+          args+=(--require-signed-tag "$tag")
+        fi
+        PYTHONPATH="$TG_PATH" python3 -m tag_guard verify "${args[@]}"

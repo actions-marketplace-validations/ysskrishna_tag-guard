@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tag-guard"
+version = "0.1.0"
+description = "Stop a pushed tag from publishing an unreviewed commit: workflow audit + CI guard for PyPI and npm releases"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{name = "ysskrishna"}]
+dependencies = ["PyYAML>=5.4"]
+keywords = ["github-actions", "supply-chain", "pypi", "npm", "trusted-publishing", "release", "security"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/ysskrishna/tag-guard"
+
+[project.scripts]
+tag-guard = "tag_guard.__main__:main"
+
+[tool.setuptools]
+packages = ["tag_guard"]
