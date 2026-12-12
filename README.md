@@ -1,4 +1,4 @@
-# tag-guard
+# Tag Guard
 
 [![Tests](https://github.com/ysskrishna/tag-guard/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/tag-guard/actions/workflows/test.yml)
 [![GitHub release](https://img.shields.io/github/v/release/ysskrishna/tag-guard)](https://github.com/ysskrishna/tag-guard/releases)
@@ -36,14 +36,14 @@ pipx run tag-guard audit
 
 ### The security model (read this first)
 
-**A guard step inside the workflow cannot, on its own, stop the attack above.** When a tag is pushed, GitHub runs the workflow file *from the tagged commit*. Someone who can push an arbitrary tag can push a tag whose commit has a workflow with the tag-guard step deleted or edited, and that version is what runs. The same is true of every other check you put in a workflow file, including this one.
+**A guard step inside the workflow cannot, on its own, stop the attack above.** When a tag is pushed, GitHub runs the workflow file *from the tagged commit*. Someone who can push an arbitrary tag can push a tag whose commit has a workflow with the Tag Guard step deleted or edited, and that version is what runs. The same is true of every other check you put in a workflow file, including this one.
 
 What actually stops it is configuration that the tagged commit cannot change:
 
 1. **GitHub environment required reviewers** (Settings > Environments > your publish environment > *Required reviewers*, and tick *Prevent self-review* if you have a second maintainer). The publish job pauses until a human approves, no matter what the workflow file says. Then **register that environment name in your PyPI / npm trusted publisher**, so a workflow that drops the `environment:` line cannot get a publish token at all.
 2. **Tag rulesets and branch protection** (Settings > Rules > Rulesets): a *tag* ruleset on `v*` that restricts who can create, update and delete tags (with an empty or tiny bypass list), plus *Require signed commits*; and branch protection / a branch ruleset on `main` (required PR review, no direct pushes) so that "on main" means "reviewed".
 
-How tag-guard fits in:
+How Tag Guard fits in:
 
 | Tool | Role |
 | --- | --- |
@@ -120,7 +120,7 @@ The action runs with the runner's `python3` (3.9 or newer) and installs nothing.
 
 ### Require a signed tag
 
-A signature only proves something if you say **which keys you trust**. The runner does not have your key, so verification fails unless you hand tag-guard your public key. It then trusts only that key (for GPG, in a throwaway keyring; for SSH, via an allowed-signers file) and ignores anything already on the machine.
+A signature only proves something if you say **which keys you trust**. The runner does not have your key, so verification fails unless you hand Tag Guard your public key. It then trusts only that key (for GPG, in a throwaway keyring; for SSH, via an allowed-signers file) and ignores anything already on the machine.
 
 **SSH-signed tags** (`git config gpg.format ssh`, `git tag -s v1.2.3`; needs git >= 2.34 and ssh-keygen, both on GitHub's Ubuntu runners). Create an allowed-signers file, one line per trusted signer:
 
@@ -181,7 +181,7 @@ The signed-tag tests need `gpg` and `ssh-keygen`; they are skipped when a tool i
 
 ## Built and maintained by
 
-tag-guard is built and maintained by:
+Tag Guard is built and maintained by:
 
 | | Name | GitHub | Role |
 |---|------|--------|------|

@@ -1,4 +1,4 @@
-# Contributing to tag-guard
+# Contributing to Tag Guard
 
 Thank you for your interest in contributing to `tag-guard`! This document provides guidelines and instructions for contributing.
 
