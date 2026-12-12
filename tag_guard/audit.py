@@ -252,7 +252,7 @@ def check_environment(file, job, env, repo, fetch, token=None):
 _NO_ENV = ("publishes on {how} with no 'environment:'. Anyone who can push a tag, or a stolen maintainer token, can release. "
            "Add a protected environment with required reviewers (and register that environment name in PyPI/npm trusted publishing).")
 _NO_GUARD = ("nothing checks that the released commit is on the default branch, so a tag on an unreviewed commit "
-             "publishes as-is (the zotero-mcp-server 0.18.1 pattern, 10 Dec 2026). Add 'uses: ysskrishna/tag-guard@v0' "
+             "publishes as-is (the zotero-mcp-server 0.18.1 pattern, 10 Dec 2026). Add 'uses: ysskrishna/tag-guard@v1' "
              "or 'git merge-base --is-ancestor' BEFORE the publish step, or in a job it needs. This is defence in depth: "
              "a tag push runs the workflow from the tagged commit, so the step can be edited away; required reviewers on the "
              "environment are what actually stop it.")

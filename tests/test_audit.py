@@ -64,7 +64,7 @@ class AuditTests(unittest.TestCase):
                 steps:
                   - uses: actions/checkout@v4
                     with: {fetch-depth: 0}
-                  - uses: ysskrishna/tag-guard@v0
+                  - uses: ysskrishna/tag-guard@v1
               build:
                 needs: gate
                 runs-on: ubuntu-latest

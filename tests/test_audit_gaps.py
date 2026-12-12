@@ -43,7 +43,7 @@ class ReusableWorkflowTests(unittest.TestCase):
               steps:
                 - uses: actions/checkout@v4
                   with: {fetch-depth: 0}
-                - uses: ysskrishna/tag-guard@v0
+                - uses: ysskrishna/tag-guard@v1
             release:
               needs: gate
               uses: acme/shared/.github/workflows/publish.yml@v1
@@ -104,7 +104,7 @@ class ReusableWorkflowTests(unittest.TestCase):
                 steps:
                   - uses: actions/checkout@v4
                     with: {fetch-depth: 0}
-                  - uses: ysskrishna/tag-guard@v0
+                  - uses: ysskrishna/tag-guard@v1
                   - uses: pypa/gh-action-pypi-publish@release/v1
         """)
         self.assertEqual(fs, [])
@@ -203,7 +203,7 @@ class NewPublishCommandTests(unittest.TestCase):
 
     def test_dotnet_push_clean_with_env_and_guard(self):
         fs = self.one("""
-            - uses: ysskrishna/tag-guard@v0
+            - uses: ysskrishna/tag-guard@v1
             - run: dotnet nuget push out/*.nupkg
         """, env=True)
         self.assertEqual(fs, [])
@@ -216,14 +216,14 @@ class GuardOrderingTests(unittest.TestCase):
 
     def test_guard_before_publish_is_ok(self):
         self.assertEqual(self.one("""
-            - uses: ysskrishna/tag-guard@v0
+            - uses: ysskrishna/tag-guard@v1
             - uses: pypa/gh-action-pypi-publish@release/v1
         """), [])
 
     def test_guard_after_publish_still_flags_tg002(self):
         fs = self.one("""
             - uses: pypa/gh-action-pypi-publish@release/v1
-            - uses: ysskrishna/tag-guard@v0
+            - uses: ysskrishna/tag-guard@v1
         """)
         self.assertEqual(rules(fs), ["TG002"])
         self.assertIn("after", fs[0].message)
@@ -253,14 +253,14 @@ class GuardOrderingTests(unittest.TestCase):
     def test_guard_between_two_publishes_leaves_first_unguarded(self):
         fs = self.one("""
             - run: npm publish
-            - uses: ysskrishna/tag-guard@v0
+            - uses: ysskrishna/tag-guard@v1
             - run: twine upload dist/*
         """)
         self.assertEqual(rules(fs), ["TG002"])
 
     def test_continue_on_error_guard_does_not_count(self):
         fs = self.one("""
-            - uses: ysskrishna/tag-guard@v0
+            - uses: ysskrishna/tag-guard@v1
               continue-on-error: true
             - run: uv publish
         """)

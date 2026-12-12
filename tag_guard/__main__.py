@@ -4,7 +4,6 @@ import os
 import sys
 
 from . import __version__
-from .audit import audit_paths
 from .verify import verify
 
 
@@ -33,6 +32,8 @@ def main(argv=None):
         p.error("--allowed-signers / --gpg-public-key only apply together with --require-signed-tag TAG")
 
     if args.cmd == "audit":
+        from .audit import audit_paths  # needs PyYAML; verify (the Action) runs on the stdlib alone
+
         fs = audit_paths(args.paths, repo=args.repo, token=os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"))
         if args.format == "json":
             print(json.dumps([f.as_dict() for f in fs], indent=2))

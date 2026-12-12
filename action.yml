@@ -1,5 +1,5 @@
-name: tag-guard
-description: Defence in depth for releases - refuse to publish unless the tagged commit is on your default branch (and, optionally, the tag is signed by a key you trust). Pair it with required reviewers on the publish environment.
+name: "Release tag guard"
+description: "Stop a pushed tag from publishing an unreviewed commit: fail the release unless the tag is on your default branch."
 branding:
   icon: shield
   color: red
