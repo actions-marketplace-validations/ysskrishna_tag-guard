@@ -5,6 +5,8 @@
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Tag%20Guard-blue?logo=github)](https://github.com/marketplace/actions/release-tag-guard)
 [![PyPI](https://img.shields.io/pypi/v/tag-guard)](https://pypi.org/project/tag-guard/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/tag-guard?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BLUE&left_text=downloads)](https://pepy.tech/projects/tag-guard)
+[![Context7](https://img.shields.io/badge/Context7-docs-18181B)](https://context7.com/ysskrishna/tag-guard)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-ask-18181B)](https://deepwiki.com/ysskrishna/tag-guard)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ysskrishna/tag-guard/blob/main/LICENSE)
 [![Author site](https://img.shields.io/badge/author-ysskrishna.space-informational)](https://ysskrishna.space)
 
